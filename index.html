@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mirza's Family Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&family=Rajdhani:wght@600&family=Noto+Nastaliq+Urdu&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    background: #e8c4bd;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+}
+
+/* ENTRY */
+#entry {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #e8c4bd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#entry button {
+    padding: 15px 30px;
+    background: #b76e79;
+    color: white;
+    border-radius: 30px;
+    border: none;
+}
+
+/* MAIN */
+.container {
+    display: none;
+    padding: 20px;
+}
+
+/* CARD */
+.card {
+    position: relative;
+    width: 90%;
+    max-width: 420px;
+    margin: auto;
+}
+
+/* CARD IMAGE PREMIUM CORNERS */
+.card img {
+    width: 100%;
+    
+    /* Smooth rounded corners */
+    border-radius: 25px;
+
+    /* Soft inner highlight */
+    background: rgba(255,255,255,0.4);
+    padding: 6px;
+
+    /* Outer shadow */
+    box-shadow:
+        0 10px 25px rgba(183,110,121,0.25),
+        inset 0 0 8px rgba(255,255,255,0.6);
+
+    /* Smooth edges look */
+    overflow: hidden;
+}
+
+/* Optional: Slight hover premium feel */
+.card img:hover {
+    transform: scale(1.01);
+    transition: 0.3s ease;
+}
+
+/* PREMIUM SCROLL LOOK */
+.scroll-box {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    height: 40%;
+    overflow-y: auto;
+    color: #5a2a2a;
+
+    /* NEW LOOK */
+    padding-right: 6px;
+    backdrop-filter: blur(4px);
+}
+
+/* SCROLLBAR TRACK */
+.scroll-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+/* SCROLLBAR BACKGROUND */
+.scroll-box::-webkit-scrollbar-track {
+    background: rgba(183, 110, 121, 0.15);
+    border-radius: 10px;
+}
+
+/* SCROLLBAR HANDLE */
+.scroll-box::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #b76e79, #d9a5a5);
+    border-radius: 10px;
+    box-shadow: 0 0 6px rgba(183,110,121,0.5);
+}
+
+/* HOVER EFFECT */
+.scroll-box::-webkit-scrollbar-thumb:hover {
+    background: #b76e79;
+}
+
+/* SMOOTH SCROLL */
+.scroll-box {
+    scroll-behavior: smooth;
+}
+
+/* TEXT */
+.names {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.small {
+    font-size: 0.8rem;
+}
+
+/* LOCATION BOX (TOP PRIORITY POSITION) */
+.location-box {
+    margin-top: 20px;
+}
+
+.location-box {
+    margin-top: 20px;
+    width: 100%;
+    max-width: 420px;   /* same as card */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.location-box a {
+    display: block;          /* 🔥 important */
+    width: 100%;             /* full width */
+    padding: 10px;
+    margin: 8px 0;           /* vertical spacing */
+    
+    border-radius: 25px;
+    background: #b76e79;
+    color: white;
+    text-decoration: none;
+    
+    box-sizing: border-box;  /* padding adjust */
+}
+
+
+/* NIKAH COUNTDOWN */
+#nikahcountdown {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.2rem;
+    margin-top: 10px;
+    color: #6b2e2e;
+}
+
+/* QR CONTAINER */
+.qr {
+    width: 400px;   /* thoda padding ke liye extra */
+    padding: 10px;
+    margin: 20px auto;   /* center me aa jayega */
+
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+
+    box-shadow: 
+        0 8px 20px rgba(183, 110, 121, 0.3),
+        inset 0 0 10px rgba(255,255,255,0.5);
+
+    display: block;   /* inline-block hata */
+}
+
+/* QR IMAGE */
+.qr img {
+    width: 160px;
+    height: 160px;
+    border-radius: 15px;
+    padding: 10px;
+
+    /* White clean base */
+    background: white;
+
+    /* Golden glow */
+    box-shadow: 
+        0 0 15px rgba(183,110,121,0.6),
+        0 0 25px rgba(255,215,0,0.3);
+
+    transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+.qr img:hover {
+    transform: scale(1.05);
+}
+
+/* USERNAME TEXT */
+.qr p {
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+
+    /* Royal gradient text */
+    background: linear-gradient(45deg, #b76e79, #8b3a3a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* LANG */
+.lang-btn {
+    margin: 5px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #b76e79;
+    color: white;
+    border: none;
+}
+
+/* LANGUAGE CHANGE ANIMATION */
+#content {
+    transition: all 0.35s ease;
+}
+
+.lang-hide {
+    opacity: 0;
+    transform: scale(0.98) translateY(8px);
+}
+
+.lang-show {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+/* FONTS */
+.urdu {
+    font-family: 'Noto Nastaliq Urdu';
+    text-align: center;
+}
+
+.marathi {
+    font-family: 'Tiro Devanagari Marathi';
+    text-align: center;
+}
+
+.hinglish {
+    text-align: center;
+}
+
+.qr a {
+    display: inline-block;
+}
+
+.qr a:active img {
+    transform: scale(0.95);
+}
+
+/* CINEMATIC BACKGROUND */
+#entry {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #e8c4bd, #d9a5a5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    overflow: hidden;
+}
+
+/* GLOW EFFECT */
+#entry::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.4), transparent);
+    animation: glowMove 6s linear infinite;
+}
+
+@keyframes glowMove {
+    0% {transform: translate(-25%, -25%);}
+    100% {transform: translate(25%, 25%);}
+}
+
+/* BOX */
+.intro-box {
+    text-align: center;
+    animation: zoomFade 1.5s ease;
+}
+
+/* TITLE */
+.intro-title {
+    font-size: 2.2rem;
+    color: #7b3f3f;
+    letter-spacing: 2px;
+}
+
+/* SUBTITLE */
+.intro-sub {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    color: #5a2a2a;
+}
+
+/* BUTTON */
+.intro-box button {
+    padding: 12px 25px;
+    border-radius: 30px;
+    background: #b76e79;
+    color: white;
+    border: none;
+    box-shadow: 0 0 15px #b76e79;
+}
+
+/* ENTRY ANIMATION */
+@keyframes zoomFade {
+    0% {
+        opacity: 0;
+        transform: scale(1.2);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#entry::before {
+    pointer-events: none;
+}
+
+.intro-box {
+    position: relative;
+    z-index: 2;
+}
+
+.location-box a {
+    text-align: center;
+    font-weight: 500;
+    box-shadow: 0 4px 10px rgba(183,110,121,0.3);
+}
+
+.location-box a:hover {
+    transform: scale(1.03);
+    transition: 0.3s;
+}
+
+#Nikahcountdown {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.2rem;
+
+    /* Different color for separation */
+    color: #8b3a3a;
+
+        /* Soft glow */
+    text-shadow: 0 0 6px rgba(183,110,121,0.4);
+
+    font-weight: 600;
+}
+
+#walimaCountdown {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    margin-top: 8px;
+
+    /* Different color for separation */
+    color: #8b3a3a;
+
+    /* Soft glow */
+    text-shadow: 0 0 6px rgba(183,110,121,0.4);
+}
+
+.count-box{
+    background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(255,255,255,0.2));
+    box-shadow: 0 0 15px rgba(183,110,121,0.3);
+}
+
+.count-box{
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(6px);
+}
+
+
+
+.count-box div {
+    margin: 5px 0;
+    padding: 5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="entry">
+    <div class="intro-box">
+        <h1 class="intro-title">Nikah Invitation</h1>
+        <p class="intro-sub">A Beautiful Beginning</p>
+        <button onclick="start()">Open Invitation</button>
+    </div>
+</div>
+
+
+<audio id="music" loop>
+<source src="music.mp3">
+</audio>
+
+<div class="container" id="main">
+
+<div>
+<button class="lang-btn" onclick="setLang('en')">English</button>
+<button class="lang-btn" onclick="setLang('hing')">Hinglish</button>
+<button class="lang-btn" onclick="setLang('ur')">Urdu</button>
+<button class="lang-btn" onclick="setLang('mr')">Marathi</button>
+</div>
+
+<div class="card">
+
+<img src="image.jpg">
+
+<div class="scroll-box">
+    <div id="content"></div>
+</div>
+
+</div>
+
+<!-- LOCATIONS (NOW ABOVE QR) -->
+<div class="location-box">
+    <div>
+        <a href="https://maps.google.com/?q=Masjid-e-Meraj Nanded">📍 Nikah Location</a>
+    </div>
+    <div>
+        <a href="https://maps.google.com/?q=Paras Garden Nanded">🍽 Dinner Location</a>
+    </div>
+    <div>
+        <a href="https://maps.google.com/?q=Golden Function Hall Nanded" target="_blank">🍽 Walima Location</a>
+    </div>
+</div>
+
+<!-- QR + COUNTDOWN -->
+<div class="qr">
+
+<a href="https://www.instagram.com/aadil_mirza_ak" target="_blank">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://www.instagram.com/aadil_mirza_ak">
+</a>
+
+<p id="guestName">@aadil_mirza_ak</p>
+
+<div class="count-box">
+    <div id="Nikahcountdown"></div>
+    <div id="walimaCountdown"></div>
+</div>
+
+</div>
+</div>
+
+<script>
+
+function start(){
+    const entry = document.getElementById("entry");
+    const main = document.getElementById("main");
+
+    entry.style.transition = "1s ease";
+    entry.style.opacity = "0";
+    entry.style.transform = "scale(1.1)";
+
+    setTimeout(()=>{
+        entry.style.display = "none";
+        main.style.display = "block";
+        document.getElementById("music").play();
+    },800);
+}
+
+/* CONTENT */
+
+const data = {
+
+en:`
+<p class="small">In the name of Allah</p>
+
+<p class="small">
+Mirza Musa Baig Sahab warmly invites you to attend the Nikah ceremony of his beloved daughter
+</p>
+
+<div class="names">
+Asna Begum<br>❤️<br>Sayad Arfat Husain Inamdar
+</div>
+
+<p class="small">
+Date: 8 May 2026<br>
+After Namaz-e-Asar<br>
+Masjid-e-Meraj, Nanded<br><br>
+
+Dinner after Maghrib at Paras Garden
+</p>
+`,
+
+ur:`
+<div class="urdu">
+<p>اللہ کے نام پر</p>
+
+<p>مرزا موسیٰ بیگ صاحب آپ کو اپنی بیٹی کے نکاح میں مدعو کرتے ہیں</p>
+
+<div class="names">
+اسنا بیگم<br>❤️<br>سید عرفات حسین انعامدار
+</div>
+
+<p>
+8 مئی 2026<br>
+بعد نماز عصر<br>
+مسجد معراج، ناندیڑ<br><br>
+
+دعوت طعام بعد نماز مغرب<br>
+پراس گارڈن
+</p>
+</div>
+`,
+
+mr:`
+<div class="marathi">
+<p>अल्लाहच्या नावाने सुरुवात</p>
+
+<p>मिर्झा मुसा बेग साहेब आपल्याला निकाह साठी निमंत्रण देतात</p>
+
+<div class="names">
+असना बेगम<br>❤️<br>सय्यद अरफत हुसेन इनामदार
+</div>
+
+<p>
+8 मे 2026<br>
+नमाज-ए-असर नंतर<br>
+मस्जिद-ए-मेराज<br><br>
+
+डिनर नमाज-ए-मगरिब नंतर<br>
+पारस गार्डन
+</p>
+</div>
+`,
+
+hing:`
+<div class="hinglish">
+<p>Allah ke naam se shuru karte hain</p>
+
+<p>
+Mirza Musa Baig Sahab aapko apni pyari beti ke Nikah mein shamil hone ke liye dawat dete hain
+</p>
+
+<div class="names">
+Asna Begum<br>❤️<br>Sayad Arfat Husain Inamdar
+</div>
+
+<p>
+Date: 8 May 2026<br>
+Namaz-e-Asar ke baad<br>
+Masjid-e-Meraj, Nanded<br><br>
+
+Dinner Maghrib ke baad<br>
+Paras Garden
+</p>
+</div>
+`
+};
+
+function setLang(l){
+    const content = document.getElementById("content");
+
+    // start hide animation
+    content.classList.add("lang-hide");
+
+    setTimeout(()=>{
+        // change content
+        content.innerHTML = data[l];
+
+        // reset classes
+        content.classList.remove("lang-hide");
+
+        // trigger show animation
+        content.classList.add("lang-show");
+
+        setTimeout(()=>{
+            content.classList.remove("lang-show");
+        },350);
+
+    },200);
+}
+
+
+setLang("en");
+
+/* NIKAH COUNTDOWN */
+var nikahDate = new Date("May 8, 2026 17:30:00").getTime();
+
+setInterval(()=>{
+var now=new Date().getTime();
+var diff=nikahDate-now;
+
+var days=Math.floor(diff/(1000*60*60*24));
+var h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+var m=Math.floor((diff%(1000*60*60))/(1000*60));
+var s=Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("Nikahcountdown").innerHTML =
+"💍 Nikah: "+days+"D "+h+"H "+m+"M "+s+"S";
+},1000);
+
+/* WALIMA COUNTDOWN */
+var walimaDate = new Date("May 9, 2026 19:30:00").getTime();
+
+setInterval(()=>{
+var now = new Date().getTime();
+var diff = walimaDate - now;
+
+var days = Math.floor(diff/(1000*60*60*24));
+var h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+var m = Math.floor((diff%(1000*60*60))/(1000*60));
+var s = Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("walimaCountdown").innerHTML =
+"🍽 Walima: "+days+"D "+h+"H "+m+"M "+s+"S";
+},1000);
+
+</script>
+
+</body>
+</html>
